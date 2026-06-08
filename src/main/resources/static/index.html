@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GovPass - Modern Passport Portal</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Premium Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Style Sheets -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Toast Notifications -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- Navigation Header -->
+    <header class="navbar-header">
+        <div class="nav-container">
+            <a href="#" class="nav-logo" id="nav-logo-link">
+                <div class="logo-icon">
+                    <i class="fa-solid fa-passport"></i>
+                </div>
+                <span>Gov<span class="logo-accent">Pass</span></span>
+            </a>
+            
+            <nav class="nav-menu" id="nav-menu">
+                <a href="#" class="nav-link active" data-target="view-landing">Home</a>
+                <a href="#" class="nav-link" id="nav-apply-link" data-target="view-apply">Apply</a>
+                <a href="#" class="nav-link" id="nav-dashboard-link" data-target="view-dashboard">Dashboard</a>
+            </nav>
+
+            <div class="nav-actions" id="nav-actions">
+                <button class="btn btn-outline" id="btn-nav-login" data-target="view-auth">Sign In</button>
+                <div class="user-profile-menu hidden" id="user-profile-menu">
+                    <div class="user-avatar" id="user-avatar">
+                        <i class="fa-solid fa-user-shield" id="avatar-icon"></i>
+                    </div>
+                    <div class="profile-dropdown" id="profile-dropdown">
+                        <div class="dropdown-header">
+                            <h4 id="dropdown-username">John Doe</h4>
+                            <span id="dropdown-role" class="badge bg-primary">User</span>
+                        </div>
+                        <div class="dropdown-divider"></div>
+                        <a href="#" class="dropdown-item" id="dropdown-dash"><i class="fa-solid fa-gauge"></i> My Dashboard</a>
+                        <a href="#" class="dropdown-item text-danger" id="btn-logout"><i class="fa-solid fa-right-from-bracket"></i> Sign Out</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="main-content">
+        
+        <!-- ================= LANDING VIEW ================= -->
+        <section id="view-landing" class="view-section active-view">
+            <div class="hero-section">
+                <div class="hero-overlay"></div>
+                <div class="hero-content-wrapper">
+                    <div class="hero-text">
+                        <div class="hero-tag">Official Digital Portal</div>
+                        <h1>Fast, Secure, & Smart <span class="gradient-text">Passport Services</span></h1>
+                        <p>Apply for fresh passports, track status in real-time, and manage verification processes through our modernized digital administration platform.</p>
+                        <div class="hero-ctas">
+                            <button class="btn btn-primary btn-lg btn-glow" id="hero-btn-apply"><i class="fa-solid fa-circle-arrow-right"></i> Apply Now</button>
+                            <button class="btn btn-secondary btn-lg" id="hero-btn-track"><i class="fa-solid fa-magnifying-glass"></i> Track Application</button>
+                        </div>
+                    </div>
+                    <div class="hero-visual">
+                        <div class="floating-card passport-card">
+                            <div class="card-chip"></div>
+                            <div class="card-emblem"><i class="fa-solid fa-passport"></i></div>
+                            <div class="card-details">
+                                <div class="card-title">PASSPORT</div>
+                                <div class="card-sub">Republic of India</div>
+                            </div>
+                        </div>
+                        <div class="floating-card doc-card">
+                            <div class="icon-box-sm bg-teal"><i class="fa-solid fa-circle-check"></i></div>
+                            <div>
+                                <h4>Instant Verification</h4>
+                                <p>Automated checks enabled</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Steps Section -->
+            <div class="steps-intro-section">
+                <h2 class="section-title text-center">How the <span class="gradient-text">Process Works</span></h2>
+                <p class="section-subtitle text-center">Get your passport in three simple, transparent stages.</p>
+                
+                <div class="steps-grid">
+                    <div class="intro-step-card">
+                        <div class="step-num">01</div>
+                        <div class="step-icon"><i class="fa-solid fa-user-plus"></i></div>
+                        <h3>Create Account</h3>
+                        <p>Sign up securely with your email. Verify your identity within seconds.</p>
+                    </div>
+                    <div class="intro-step-card">
+                        <div class="step-num">02</div>
+                        <div class="step-icon"><i class="fa-solid fa-file-invoice"></i></div>
+                        <h3>Submit Details</h3>
+                        <p>Fill out our digital passport application wizard with simple fields.</p>
+                    </div>
+                    <div class="intro-step-card">
+                        <div class="step-num">03</div>
+                        <div class="step-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                        <h3>Real-time Audit</h3>
+                        <p>Track status instantly as verification officers process your application.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= AUTH VIEW ================= -->
+        <section id="view-auth" class="view-section hidden">
+            <div class="auth-wrapper">
+                <div class="auth-card glass-card">
+                    <!-- Auth Tabs -->
+                    <div class="auth-tabs">
+                        <button class="auth-tab-btn active" id="tab-login-btn">Sign In</button>
+                        <button class="auth-tab-btn" id="tab-register-btn">Create Account</button>
+                    </div>
+
+                    <!-- Login Form -->
+                    <form id="form-login" class="auth-form active-form">
+                        <h2>Welcome Back</h2>
+                        <p class="form-desc">Login to check your application status or file a new one.</p>
+                        
+                        <div class="input-group-custom">
+                            <label for="login-email"><i class="fa-regular fa-envelope"></i> Email Address</label>
+                            <input type="email" id="login-email" placeholder="name@passport.gov" required>
+                        </div>
+                        
+                        <div class="input-group-custom">
+                            <label for="login-password"><i class="fa-solid fa-lock"></i> Password</label>
+                            <input type="password" id="login-password" placeholder="••••••••" required>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-block btn-glow">
+                            <span class="btn-text">Sign In</span>
+                            <span class="spinner hidden"><i class="fa-solid fa-circle-notch fa-spin"></i></span>
+                        </button>
+                    </form>
+
+                    <!-- Register Form -->
+                    <form id="form-register" class="auth-form hidden">
+                        <h2>Join GovPass</h2>
+                        <p class="form-desc">Create an account to submit your details securely.</p>
+                        
+                        <div class="input-group-custom">
+                            <label for="reg-name"><i class="fa-regular fa-user"></i> Full Name</label>
+                            <input type="text" id="reg-name" placeholder="John Doe" required>
+                        </div>
+
+                        <div class="input-group-custom">
+                            <label for="reg-email"><i class="fa-regular fa-envelope"></i> Email Address</label>
+                            <input type="email" id="reg-email" placeholder="john.doe@email.com" required>
+                            <small class="form-help">Tip: Use email containing <strong>admin</strong> or ending with <strong>@passport.gov</strong> for Admin Portal access.</small>
+                        </div>
+                        
+                        <div class="input-group-custom">
+                            <label for="reg-password"><i class="fa-solid fa-lock"></i> Password</label>
+                            <input type="password" id="reg-password" placeholder="••••••••" required>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-block btn-glow">
+                            <span class="btn-text">Register Account</span>
+                            <span class="spinner hidden"><i class="fa-solid fa-circle-notch fa-spin"></i></span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= USER DASHBOARD VIEW ================= -->
+        <section id="view-dashboard" class="view-section hidden">
+            <div class="dashboard-container">
+                
+                <!-- Dashboard Welcome Header -->
+                <div class="dashboard-header-panel">
+                    <div>
+                        <h1 class="welcome-text">Welcome back, <span id="user-display-name" class="gradient-text">Applicant</span>!</h1>
+                        <p>Manage your passport applications and view official status updates below.</p>
+                    </div>
+                    <button class="btn btn-primary btn-glow" id="btn-dashboard-apply"><i class="fa-solid fa-plus"></i> New Application</button>
+                </div>
+
+                <!-- Main Status Layout -->
+                <div class="dashboard-grid">
+                    
+                    <!-- Application List Card -->
+                    <div class="glass-card main-status-card">
+                        <div class="card-header">
+                            <h3><i class="fa-solid fa-passport text-primary"></i> Application Status</h3>
+                            <span class="badge" id="passport-status-badge">No Active Application</span>
+                        </div>
+                        <div class="card-body">
+                            
+                            <!-- State Empty -->
+                            <div id="dashboard-empty-state" class="empty-state">
+                                <div class="empty-state-icon">
+                                    <i class="fa-regular fa-folder-open"></i>
+                                </div>
+                                <h4>No passport applications found</h4>
+                                <p>You haven't submitted any passport application yet. Click the button below to start your digital application.</p>
+                                <button class="btn btn-primary btn-sm mt-3" id="btn-empty-apply"><i class="fa-solid fa-file-signature"></i> Fill Application Form</button>
+                            </div>
+
+                            <!-- State Application Active -->
+                            <div id="dashboard-active-state" class="active-state hidden">
+                                
+                                <!-- Progress Stepper UI -->
+                                <div class="stepper-wrapper">
+                                    <div class="stepper-step" id="step-submitted">
+                                        <div class="step-bullet"><i class="fa-solid fa-file-import"></i></div>
+                                        <div class="step-label">Submitted</div>
+                                    </div>
+                                    <div class="stepper-line" id="line-1"></div>
+                                    <div class="stepper-step" id="step-verifying">
+                                        <div class="step-bullet"><i class="fa-solid fa-magnifying-glass-location"></i></div>
+                                        <div class="step-label">Verification</div>
+                                    </div>
+                                    <div class="stepper-line" id="line-2"></div>
+                                    <div class="stepper-step" id="step-final">
+                                        <div class="step-bullet"><i class="fa-solid fa-circle-check"></i></div>
+                                        <div class="step-label" id="step-final-label">Decision</div>
+                                    </div>
+                                </div>
+
+                                <!-- Remarks box -->
+                                <div class="audit-remarks-box hidden" id="remarks-container">
+                                    <h5><i class="fa-solid fa-clipboard-check"></i> Official Audit Remarks</h5>
+                                    <p id="remarks-text" class="remarks-text">All details are correct.</p>
+                                </div>
+
+                                <!-- Detailed Application Parameters Grid -->
+                                <div class="details-grid-custom">
+                                    <div class="detail-item">
+                                        <span class="detail-label">Application ID</span>
+                                        <span class="detail-val" id="app-val-id">#928429</span>
+                                    </div>
+                                    <div class="detail-item">
+                                        <span class="detail-label">Full Name</span>
+                                        <span class="detail-val" id="app-val-name">Jane Doe</span>
+                                    </div>
+                                    <div class="detail-item">
+                                        <span class="detail-label">Date of Birth</span>
+                                        <span class="detail-val" id="app-val-dob">15-08-1995</span>
+                                    </div>
+                                    <div class="detail-item">
+                                        <span class="detail-label">Gender</span>
+                                        <span class="detail-val" id="app-val-gender">Female</span>
+                                    </div>
+                                    <div class="detail-item">
+                                        <span class="detail-label">Aadhar Number</span>
+                                        <span class="detail-val" id="app-val-aadhar">•••• •••• 9281</span>
+                                    </div>
+                                    <div class="detail-item">
+                                        <span class="detail-label">Phone Number</span>
+                                        <span class="detail-val" id="app-val-phone">+91 9876543210</span>
+                                    </div>
+                                    <div class="detail-item">
+                                        <span class="detail-label">Application Type</span>
+                                        <span class="detail-val" id="app-val-type">Fresh Application</span>
+                                    </div>
+                                    <div class="detail-item">
+                                        <span class="detail-label">Booklet size</span>
+                                        <span class="detail-val" id="app-val-book">36 Pages</span>
+                                    </div>
+                                    <div class="detail-item full-width">
+                                        <span class="detail-label">Residential Address</span>
+                                        <span class="detail-val" id="app-val-address">123, Main Street, Delhi, India</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= APPLY FORM VIEW ================= -->
+        <section id="view-apply" class="view-section hidden">
+            <div class="apply-container">
+                <div class="glass-card apply-wizard-card">
+                    <div class="wizard-header">
+                        <h2>Passport Application Form</h2>
+                        <p>Fill out the fields carefully. Once submitted, details cannot be changed.</p>
+                        
+                        <!-- Form Steps Navigation Indicator -->
+                        <div class="wizard-indicator">
+                            <div class="w-indicator-step active" id="ind-step-1">
+                                <span class="step-num">1</span>
+                                <span class="step-text">Personal Info</span>
+                            </div>
+                            <div class="w-indicator-line" id="ind-line-1"></div>
+                            <div class="w-indicator-step" id="ind-step-2">
+                                <span class="step-num">2</span>
+                                <span class="step-text">Contact & Address</span>
+                            </div>
+                            <div class="w-indicator-line" id="ind-line-2"></div>
+                            <div class="w-indicator-step" id="ind-step-3">
+                                <span class="step-num">3</span>
+                                <span class="step-text">Passport & Identity</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <form id="form-passport-application" class="wizard-form-body">
+                        <!-- Step 1: Personal Details -->
+                        <div class="wizard-step-panel active-panel" id="panel-step-1">
+                            <h3><i class="fa-regular fa-user text-primary"></i> Step 1: Personal Details</h3>
+                            <p class="panel-desc">Enter your full legal name and date of birth exactly as it appears on your birth certificate.</p>
+                            
+                            <div class="input-group-custom">
+                                <label for="apply-name">Full Name <span class="required">*</span></label>
+                                <input type="text" id="apply-name" placeholder="John Doe" required>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="input-group-custom col-6">
+                                    <label for="apply-dob">Date of Birth <span class="required">*</span></label>
+                                    <input type="date" id="apply-dob" required>
+                                </div>
+                                <div class="input-group-custom col-6">
+                                    <label for="apply-gender">Gender <span class="required">*</span></label>
+                                    <select id="apply-gender" required>
+                                        <option value="" disabled selected>Select Gender</option>
+                                        <option value="Male">Male</option>
+                                        <option value="Female">Female</option>
+                                        <option value="Other">Other</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Step 2: Contact Details -->
+                        <div class="wizard-step-panel hidden" id="panel-step-2">
+                            <h3><i class="fa-solid fa-map-location-dot text-primary"></i> Step 2: Contact & Address</h3>
+                            <p class="panel-desc">Provide your residential address and active contact number for verification and communication.</p>
+                            
+                            <div class="input-group-custom">
+                                <label for="apply-phone">Phone Number <span class="required">*</span></label>
+                                <input type="tel" id="apply-phone" placeholder="9876543210" pattern="[0-9]{10}" title="Must be a 10-digit number" required>
+                            </div>
+
+                            <div class="input-group-custom">
+                                <label for="apply-address">Residential Address <span class="required">*</span></label>
+                                <textarea id="apply-address" rows="4" placeholder="Enter your full residential address with city, state and pincode" required></textarea>
+                            </div>
+                        </div>
+
+                        <!-- Step 3: Identity & Type -->
+                        <div class="wizard-step-panel hidden" id="panel-step-3">
+                            <h3><i class="fa-solid fa-shield-halved text-primary"></i> Step 3: Passport & Identity</h3>
+                            <p class="panel-desc">Specify details for the type of passport book and enter your 12-digit Aadhar number.</p>
+                            
+                            <div class="input-group-custom">
+                                <label for="apply-aadhar">Aadhar Number (12 Digits) <span class="required">*</span></label>
+                                <input type="text" id="apply-aadhar" placeholder="123456789012" pattern="[0-9]{12}" title="Must be a 12-digit number" required>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="input-group-custom col-6">
+                                    <label for="apply-type">Application Type <span class="required">*</span></label>
+                                    <select id="apply-type" required>
+                                        <option value="Fresh" selected>Fresh Passport</option>
+                                        <option value="Re-issue">Re-issue Passport</option>
+                                    </select>
+                                </div>
+                                <div class="input-group-custom col-6">
+                                    <label for="apply-book">Booklet Type <span class="required">*</span></label>
+                                    <select id="apply-book" required>
+                                        <option value="36 Pages" selected>36 Pages (Standard)</option>
+                                        <option value="60 Pages">60 Pages (Frequent Traveler)</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Wizard Footer Actions -->
+                        <div class="wizard-footer">
+                            <button type="button" class="btn btn-secondary hidden" id="btn-wizard-back"><i class="fa-solid fa-arrow-left"></i> Back</button>
+                            <button type="button" class="btn btn-primary ml-auto" id="btn-wizard-next">Next <i class="fa-solid fa-arrow-right"></i></button>
+                            <button type="submit" class="btn btn-primary btn-glow ml-auto hidden" id="btn-wizard-submit">
+                                <span class="btn-text">Submit Application <i class="fa-solid fa-paper-plane"></i></span>
+                                <span class="spinner hidden"><i class="fa-solid fa-circle-notch fa-spin"></i></span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= ADMIN DASHBOARD VIEW ================= -->
+        <section id="view-admin" class="view-section hidden">
+            <div class="admin-container">
+                
+                <!-- Admin Header -->
+                <div class="admin-header-panel">
+                    <div>
+                        <h1>Officer Portal — <span class="gradient-text">Passport Audits</span></h1>
+                        <p>Manage applications, search details, run background checks, and record verification status.</p>
+                    </div>
+                </div>
+
+                <!-- Stats Counters Grid -->
+                <div class="admin-stats-grid">
+                    <div class="glass-card stat-card border-left-primary">
+                        <div class="stat-body">
+                            <div>
+                                <span class="stat-label">Total Applications</span>
+                                <h2 class="stat-number" id="stat-total">0</h2>
+                            </div>
+                            <div class="stat-icon bg-primary-soft"><i class="fa-solid fa-passport text-primary"></i></div>
+                        </div>
+                    </div>
+                    
+                    <div class="glass-card stat-card border-left-warning">
+                        <div class="stat-body">
+                            <div>
+                                <span class="stat-label">Pending Reviews</span>
+                                <h2 class="stat-number" id="stat-pending">0</h2>
+                            </div>
+                            <div class="stat-icon bg-warning-soft"><i class="fa-solid fa-hourglass-half text-warning"></i></div>
+                        </div>
+                    </div>
+
+                    <div class="glass-card stat-card border-left-success">
+                        <div class="stat-body">
+                            <div>
+                                <span class="stat-label">Approved Applications</span>
+                                <h2 class="stat-number" id="stat-approved">0</h2>
+                            </div>
+                            <div class="stat-icon bg-success-soft"><i class="fa-solid fa-circle-check text-success"></i></div>
+                        </div>
+                    </div>
+
+                    <div class="glass-card stat-card border-left-danger">
+                        <div class="stat-body">
+                            <div>
+                                <span class="stat-label">Rejected Applications</span>
+                                <h2 class="stat-number" id="stat-rejected">0</h2>
+                            </div>
+                            <div class="stat-icon bg-danger-soft"><i class="fa-solid fa-circle-xmark text-danger"></i></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Management Panel glass card -->
+                <div class="glass-card admin-management-card">
+                    <div class="card-header border-bottom">
+                        <h3><i class="fa-solid fa-list-check"></i> Applications Registry</h3>
+                        
+                        <!-- Search & Filters -->
+                        <div class="filters-row">
+                            <div class="search-input-box">
+                                <i class="fa-solid fa-magnifying-glass"></i>
+                                <input type="text" id="admin-search-input" placeholder="Search by name, ID or Aadhar...">
+                            </div>
+                            <select id="admin-filter-status">
+                                <option value="ALL">All Statuses</option>
+                                <option value="Pending">Pending</option>
+                                <option value="Verification In Progress">Under Verification</option>
+                                <option value="Approved">Approved</option>
+                                <option value="Rejected">Rejected</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="card-body p-0">
+                        <div class="table-responsive">
+                            <table class="registry-table" id="admin-table">
+                                <thead>
+                                    <tr>
+                                        <th>App ID</th>
+                                        <th>Applicant Name</th>
+                                        <th>DOB</th>
+                                        <th>Aadhar</th>
+                                        <th>Phone</th>
+                                        <th>Status</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="admin-tbody">
+                                    <!-- Table Rows Populated Dynamically -->
+                                    <tr>
+                                        <td colspan="7" class="text-center py-4 text-muted">
+                                            <i class="fa-solid fa-circle-notch fa-spin mr-2"></i> Loading applications registry...
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Admin Status Audit Modal -->
+    <div class="modal-overlay hidden" id="audit-modal">
+        <div class="modal-card glass-card">
+            <div class="modal-header">
+                <h3><i class="fa-solid fa-gavel text-primary"></i> Application Audit Decision</h3>
+                <button class="btn-close-modal" id="btn-close-modal"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            
+            <form id="form-audit-decision">
+                <input type="hidden" id="audit-app-id">
+                
+                <div class="modal-body">
+                    <div class="audit-applicant-summary">
+                        <div>
+                            <span class="label">Applicant</span>
+                            <h4 id="audit-modal-name">Jane Doe</h4>
+                        </div>
+                        <div>
+                            <span class="label">Aadhar</span>
+                            <p id="audit-modal-aadhar">123456789012</p>
+                        </div>
+                        <div>
+                            <span class="label">Application Type</span>
+                            <p id="audit-modal-type">Fresh</p>
+                        </div>
+                    </div>
+
+                    <div class="input-group-custom">
+                        <label for="audit-status">Decision Status</label>
+                        <select id="audit-status" required>
+                            <option value="Pending">Pending</option>
+                            <option value="Verification In Progress">Verification In Progress</option>
+                            <option value="Approved">Approved (Grant Passport)</option>
+                            <option value="Rejected">Rejected (Deny Passport)</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group-custom">
+                        <label for="audit-remarks">Audit Remarks / Remarks</label>
+                        <textarea id="audit-remarks" rows="4" placeholder="Specify approval verification checklist or reasons for rejection..." required></textarea>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" id="btn-modal-cancel">Cancel</button>
+                    <button type="submit" class="btn btn-primary btn-glow">Submit Decision</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="app.js"></script>
+</body>
+</html>
